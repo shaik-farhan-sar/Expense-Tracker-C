@@ -5,8 +5,8 @@
 #include "expenses.h"
 
 
-int addExpense(void) {
-    static int count = 0;
+void addExpense(void) {
+    
     struct Expense e;
     int n;
 
@@ -18,7 +18,7 @@ int addExpense(void) {
 
     if (n <= 0) {
         printf("\nInvalid number of expenses.");
-        return -1;
+        return;
     }
 
     FILE *fp;
@@ -26,7 +26,7 @@ int addExpense(void) {
 
     if (fp == NULL) {
         printf("\nFile opening error!");
-        return -1;
+        return;
     }
 
     for (int i = 0; i < n; i++) {
@@ -66,12 +66,46 @@ int addExpense(void) {
                 e.amount,
                 e.date);
 
-        count++;
     }
 
     fclose(fp);
 
     printf("\n%d expense(s) added successfully!", n);
+}
 
-    return count;
+void displayExpense(void) {
+    FILE *fp;
+    fp=fopen("expenses.txt","r");
+    if(fp==NULL) {
+        printf("\nFile doesn't exist or file couldn't open!!");
+        return;
+    }
+    if(fgetc(fp)==EOF) {
+        printf("\nFile is empty, No records found!!");
+        fclose(fp);
+        return;
+    }
+    rewind(fp);
+    int count=0;
+    char check[]="-----------------------------";
+    char str[256];
+    while(fgets(str,sizeof(str),fp)!=NULL) {
+        if(strstr(str,check)!=NULL) {
+            count++;
+        }
+    }
+    fclose(fp);
+    printf("\nTotal expense records found=%d",count);
+    printf("\n\n========PRINTING EXPENSES========");
+    fp=fopen("expenses.txt","r");
+    if(fp==NULL) {
+        printf("\nError opening file...!!");
+        printf("\nProgram terminated");
+        return;
+    }
+    while(fgets(str,sizeof(str),fp)!=NULL) {
+        printf("\n%s",str);
+    }
+    fclose(fp);
+    return;
 }

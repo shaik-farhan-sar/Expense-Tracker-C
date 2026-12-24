@@ -42,6 +42,7 @@ int main() {
 
             case 2:
                 printf("\nOption selected: View Expenses\n");
+                displayExpense();
                 break;
 
             case 3:

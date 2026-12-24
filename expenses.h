@@ -13,7 +13,7 @@ struct Expense {
     char date[11];
 };
 
-int addExpense(void);
+void addExpense(void);
 void displayExpense(void);
 int searchExpense(void);
 void editExpense(void);
