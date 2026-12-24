@@ -1,0 +1,25 @@
+
+#ifndef EXPENSES_H
+#define EXPENSES_H
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Expense {
+    int ExpID;
+    char description[100];
+    char category[50];
+    float amount;
+    char date[11];
+};
+
+int addExpense(void);
+void displayExpense(void);
+int searchExpense(void);
+void editExpense(void);
+void deleteExpense(void);
+float totalExpenses(void);
+void categorySummary(void);
+void monthlySummary(void);
+
+#endif
