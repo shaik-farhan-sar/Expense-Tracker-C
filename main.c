@@ -1,8 +1,10 @@
 #include <stdio.h>
 # include"expenses.h"
+#include"file.h"
 
 int main() {
     int choice;
+    initializeExpenseData();
 
     do {
         printf("\n======== EXPENSE TRACKER ========\n");

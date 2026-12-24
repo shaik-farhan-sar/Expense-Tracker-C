@@ -1,9 +1,5 @@
-# Executable files
 *.exe
-
-# Runtime expense data
+*.o
 expenses.txt
 expenses.dat
-
-# Temporary files
-*.o
+.vscode/
