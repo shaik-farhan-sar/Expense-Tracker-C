@@ -47,6 +47,7 @@ int main() {
 
             case 3:
                 printf("\nOption selected: Search Expenses\n");
+                searchExpense();
                 break;
 
             case 4:

@@ -109,3 +109,62 @@ void displayExpense(void) {
     fclose(fp);
     return;
 }
+
+void searchExpense(void) {
+    FILE *fp;
+
+    fp = fopen("expenses.txt", "r");
+
+    if(fp == NULL) {
+        printf("\nCouldn't open File or File doesn't exist...!!!");
+        return;
+    }
+
+    if(fgetc(fp) == EOF) {
+        printf("\nFile is empty, nothing to search...!!!");
+        fclose(fp);
+        return;
+    }
+
+    rewind(fp);
+
+    int target, id, found = 0;
+
+    printf("\nEnter expense ID to search: ");
+    scanf("%d", &target);
+
+    char line[256];
+
+    while(fgets(line, sizeof(line), fp) != NULL) {
+
+        if(sscanf(line, "Expense ID: %d", &id) == 1) {
+
+            if(id == target) {
+                found = 1;
+                break;
+            }
+        }
+    }
+
+    if(found) {
+        printf("\nExpense with Expense ID %d Found!!!", target);
+        printf("\n========EXPENSE DETAILS==========");
+
+        printf("\n%s", line);
+
+        for(int i = 0; i < 5; i++) {
+            if(fgets(line, sizeof(line), fp) != NULL) {
+                printf("%s", line);
+            }
+            else {
+                break;
+            }
+        }
+    }
+    else {
+        printf("\nExpense with Expense ID %d not found...!!!", target);
+    }
+
+    fclose(fp);
+    return;
+}

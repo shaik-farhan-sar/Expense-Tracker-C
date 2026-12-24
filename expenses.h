@@ -15,7 +15,7 @@ struct Expense {
 
 void addExpense(void);
 void displayExpense(void);
-int searchExpense(void);
+void searchExpense(void);
 void editExpense(void);
 void deleteExpense(void);
 float totalExpenses(void);
