@@ -1,1 +1,9 @@
+# Executable files
+*.exe
+
+# Runtime expense data
 expenses.txt
+expenses.dat
+
+# Temporary files
+*.o
