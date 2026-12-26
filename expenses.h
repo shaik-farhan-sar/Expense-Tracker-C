@@ -7,7 +7,7 @@
 
 struct Expense {
     int ExpID;
-    char description[100];
+    char description[256];
     char category[50];
     float amount;
     char date[11];

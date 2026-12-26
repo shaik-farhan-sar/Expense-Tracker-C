@@ -3,3 +3,4 @@
 expenses.txt
 expenses.dat
 .vscode/
+*.tmp

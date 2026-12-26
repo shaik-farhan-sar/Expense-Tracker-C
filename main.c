@@ -1,6 +1,7 @@
+
 #include <stdio.h>
-# include"expenses.h"
-#include"file.h"
+#include "expenses.h"
+#include "file.h"
 
 int main() {
     int choice;
@@ -29,6 +30,10 @@ int main() {
             continue;
         }
 
+        // Clear leftover newline
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
+
         if (choice < 1 || choice > 9) {
             printf("Invalid choice. Please try again.\n");
             continue;
@@ -52,6 +57,7 @@ int main() {
 
             case 4:
                 printf("\nOption selected: Edit Expenses\n");
+                editExpense();
                 break;
 
             case 5:
